@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>EWS Banjir | Hilir Sungai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Navigasi dashboard">
+      <a class="rail-brand" href="#ringkasan" aria-label="EWS Hilir Sungai" title="EWS Hilir Sungai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3c3.4 4.1 5.8 7 5.8 9.9a5.8 5.8 0 0 1-11.6 0C6.2 10 8.6 7.1 12 3Z" />
+          <path d="M9 13.4c1.4.9 2.8.9 4.2 0" />
+        </svg>
+      </a>
+      <nav class="rail-nav" aria-label="Bagian dashboard">
+        <a class="rail-link is-active" href="#ringkasan" data-section="ringkasan" aria-label="Ringkasan"
+          title="Ringkasan" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.6" />
+            <rect x="14" y="3" width="7" height="7" rx="1.6" />
+            <rect x="3" y="14" width="7" height="7" rx="1.6" />
+            <rect x="14" y="14" width="7" height="7" rx="1.6" />
+          </svg>
+        </a>
+        <a class="rail-link" href="#tren" data-section="tren" aria-label="Tren ketinggian air"
+          title="Tren ketinggian air">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V5" />
+            <path d="M4 19h16" />
+            <path d="m7 15 3-4 3 2 4-6" />
+          </svg>
+        </a>
+        <a class="rail-link" href="#riwayat" data-section="riwayat" aria-label="Riwayat pembacaan"
+          title="Riwayat pembacaan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <img class="brand-mark" src="LOGO.png" alt="Logo Ewarning Flood Early Warning System" width="1170"
+            height="1110" fetchpriority="high">
+          <div class="brand-copy">
+            <h1>Sistem Peringatan Dini Banjir</h1>
+            <p>Pusat kendali · IoT / LoRa 433 MHz</p>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span class="status-chip">
+            <span id="gateway-dot" class="status-dot" data-state="offline" aria-hidden="true"></span>
+            <span class="status-chip-label">Server</span>
+            <strong id="gateway-state">Belum terhubung</strong>
+          </span>
+          <span class="status-chip">
+            <span id="device-dot" class="status-dot" data-state="offline" aria-hidden="true"></span>
+            <span class="status-chip-label">Alat</span>
+            <strong id="device-state">Offline</strong>
+          </span>
+        </div>
+      </header>
+
+      <main id="main">
+        <div class="page-head" id="ringkasan">
+          <h2 class="page-sub">Pemantauan wilayah hilir sungai</h2>
+          <div class="page-actions">
+            <span id="last-updated" class="update-pill">Pembaruan terakhir: menunggu data</span>
+            <button id="simulate-button" class="btn btn-primary" type="button" aria-pressed="false">
+              <span class="switch" aria-hidden="true"></span>
+              <span id="simulate-label">Mode Simulasi: Mati</span>
+            </button>
+          </div>
+        </div>
+
+        <section id="alert-card" class="alert-card" data-status="unknown" aria-live="polite">
+          <div class="alert-body">
+            <div class="alert-mark" aria-hidden="true">
+              <svg class="mark-unknown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <svg class="mark-safe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 2.6 2.6L16.5 9" />
+              </svg>
+              <svg class="mark-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 3 20h18L12 3Z" />
+                <path d="M12 9v5" />
+                <circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none" />
+              </svg>
+              <svg class="mark-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 3 20h18L12 3Z" />
+                <path d="M12 9v5" />
+                <circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <div class="alert-copy">
+              <p class="section-kicker">Kondisi muka air</p>
+              <h2 id="alert-status">MENUNGGU DATA</h2>
+              <p id="alert-description">Menunggu pembacaan dari alat.</p>
+            </div>
+          </div>
+          <div class="alert-actions">
+            <button id="alarm-button" class="btn btn-outline alarm-button hidden" type="button" aria-pressed="true">
+              <svg class="icon-alarm-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+                <path d="M15 9a4 4 0 0 1 0 6" />
+                <path d="M17.5 6.5a8 8 0 0 1 0 11" />
+              </svg>
+              <svg class="icon-alarm-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+                <path d="m16 9 5 6M21 9l-5 6" />
+              </svg>
+              <span id="alarm-label">Aktifkan alarm</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="metrics-grid">
+          <section class="metric-card metric-wide" aria-label="Tinggi muka air">
+            <div class="metric-head">
+              <p class="metric-label">Tinggi muka air</p>
+              <span class="metric-code" aria-hidden="true">TMA</span>
+            </div>
+            <div class="metric-reading">
+              <span id="height-value" class="metric-value">-</span>
+              <span class="metric-unit">cm</span>
+            </div>
+            <div class="meter-block">
+              <div class="meter-labels">
+                <span>0 cm</span><span>Waspada 100 cm</span><span>Bahaya 150 cm</span>
+              </div>
+              <div class="meter-track" role="meter" aria-label="Tinggi muka air terhadap skala 200 cm" aria-valuemin="0"
+                aria-valuemax="200" aria-valuenow="0">
+                <div id="height-bar" class="meter-fill" data-status="unknown" style="width:0%"></div>
+                <span class="meter-tick tick-watch" aria-hidden="true"></span>
+                <span class="meter-tick tick-danger" aria-hidden="true"></span>
+              </div>
+              <p class="metric-note">Skala visual hingga 200 cm</p>
+            </div>
+          </section>
+
+          <section class="metric-card">
+            <div class="metric-head">
+              <p class="metric-label">Jarak permukaan ke sensor</p>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 4v9" />
+                  <path d="M8 7a6 6 0 0 0 8 0" />
+                  <path d="M5 4a11 11 0 0 0 14 0" />
+                </svg>
+              </span>
+            </div>
+            <div class="metric-reading">
+              <span id="distance-value" class="metric-value">-</span>
+              <span class="metric-unit">cm</span>
+            </div>
+            <p class="metric-note">Sensor ultrasonik SR04M-2</p>
+          </section>
+
+          <section class="metric-card">
+            <div class="metric-head">
+              <p class="metric-label">Sinyal LoRa · 433 MHz</p>
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M5 15a10 10 0 0 1 0-6" />
+                  <path d="M8.5 13a5 5 0 0 1 0-2" />
+                  <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+                  <path d="M15.5 11a5 5 0 0 1 0 2" />
+                  <path d="M19 9a10 10 0 0 1 0 6" />
+                </svg>
+              </span>
+            </div>
+            <div class="lora-readings">
+              <p><span id="rssi-value">-</span><span class="metric-unit">dBm</span></p>
+              <p><span id="snr-value">-</span><span class="metric-unit">dB SNR</span></p>
+            </div>
+            <div id="signal-bars" class="signal-bars" data-level="0" role="img" aria-label="Kekuatan sinyal">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p id="signal-label" class="metric-note">Belum ada data sinyal</p>
+          </section>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel chart-panel" id="tren" aria-labelledby="chart-title">
+            <div class="panel-head">
+              <div class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M4 19V5" />
+                    <path d="M4 19h16" />
+                    <path d="m7 15 3-4 3 2 4-6" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="chart-title">Tren ketinggian air</h2>
+                  <p class="panel-subtitle">20 pembacaan terakhir, garis menunjukkan ambang siaga</p>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="water-chart" role="img" aria-label="Grafik tren tinggi muka air"></canvas>
+            </div>
+          </section>
+
+          <section class="panel operations-panel" id="operasi" aria-labelledby="operations-title">
+            <div class="panel-heading panel-heading-flush">
+              <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="6" cy="12" r="2.4" />
+                  <circle cx="18" cy="6" r="2.4" />
+                  <circle cx="18" cy="18" r="2.4" />
+                  <path d="m8.2 10.8 7.4-3.6M8.2 13.2l7.4 3.6" />
+                </svg>
+              </span>
+              <h2 id="operations-title">Koneksi &amp; operasi</h2>
+            </div>
+            <dl class="operation-list">
+              <div>
+                <dt>
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round">
+                      <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+                      <path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6" />
+                      <path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" />
+                    </svg>
+                  </span>
+                  <span>Sumber data</span>
+                </dt>
+                <dd id="source-label">Menunggu konfigurasi</dd>
+              </div>
+              <div>
+                <dt>
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                  <span>Waktu pembaruan</span>
+                </dt>
+                <dd id="timestamp-label">Menunggu data</dd>
+              </div>
+              <div>
+                <dt>
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M4 9a13 13 0 0 1 16 0" />
+                      <path d="M7 12.5a8.5 8.5 0 0 1 10 0" />
+                      <path d="M10 16a4 4 0 0 1 4 0" />
+                      <circle cx="12" cy="19" r=".9" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span>Status perangkat</span>
+                </dt>
+                <dd id="device-detail" data-state="offline">Offline</dd>
+              </div>
+            </dl>
+            
+            <p class="alarm-note">Alarm suara perlu diaktifkan melalui tombol saat status bahaya.</p>
+          </section>
+        </div>
+
+        <section class="panel history-panel" id="riwayat" aria-labelledby="history-title">
+          <div class="panel-head">
+            <div class="panel-heading">
+              <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h16M4 18h10" />
+                  <path d="M17.5 17.5 19 19l3-3" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="history-title">Riwayat pembacaan</h2>
+                <p class="panel-subtitle">10 data terbaru dari alat pemantau</p>
+              </div>
+            </div>
+            <button id="csv-button" class="btn btn-outline" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+                <path d="M4 17v3h16v-3" />
+              </svg>
+              <span>Unduh CSV</span>
+            </button>
+          </div>
+          <div class="table-scroll" role="region" aria-labelledby="history-title" tabindex="0">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th scope="col">Waktu</th>
+                  <th scope="col">Tinggi air</th>
+                  <th scope="col">Jarak sensor</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">RSSI</th>
+                </tr>
+              </thead>
+              <tbody id="history-table">
+                <tr>
+                  <td colspan="5" class="empty-state">Belum ada pembacaan. Data akan muncul saat alat mengirim
+                    pengukuran.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">EWS Hilir Sungai <span aria-hidden="true">·</span> Data dari ESP32 Gateway melalui Vercel dan Supabase</footer>
+    </div>
+  </div>
+
+  <script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</body>
+
+</html>
